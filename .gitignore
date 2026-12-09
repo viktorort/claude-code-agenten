@@ -1,0 +1,4 @@
+.auftrag/
+FREIGABEN.md
+*.env
+.DS_Store

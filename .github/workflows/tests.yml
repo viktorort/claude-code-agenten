@@ -1,0 +1,22 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell-Tests
+        run: |
+          bash tests/test_installieren.sh
+          bash tests/test_agenten.sh
+          bash tests/test_rechte.sh
+          bash tests/test_einrichten_google.sh
+          bash tests/test_statusline.sh
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck installieren.sh einrichten-google.sh statusline/statusline.sh tests/*.sh
