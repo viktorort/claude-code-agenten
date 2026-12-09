@@ -8,7 +8,7 @@ set -u
 SDK_URL="${GOOGLE_SDK_URL:-https://dl.google.com/dl/cloudsdk/channels/rapid/downloads}"
 PROFILE="${GOOGLE_PROFILE:-privat arbeit}"
 SDK_DIR="$HOME/google-cloud-sdk"
-SCHLUESSEL="$HOME/.config/agententeam/google"
+SCHLUESSEL="$HOME/.config/claude-agenten/google"
 
 finde_gcloud() {
   if command -v gcloud > /dev/null 2>&1; then

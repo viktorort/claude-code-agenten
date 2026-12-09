@@ -10,7 +10,14 @@ pruefe() {
 }
 
 basis=$(mktemp -d "/tmp/ag google.XXXX")
-SYS_PATH="/usr/bin:/bin:/usr/sbin:/sbin"
+# Eigener PATH nur mit den nötigen Werkzeugen, damit ein auf dem Rechner (z. B. Linux-Runner)
+# vorhandenes echtes gcloud die Tests nicht verfälscht.
+SYS_PATH="$basis/sysbin"
+mkdir -p "$SYS_PATH"
+for w in bash sh uname mktemp curl tar mv rm mkdir chmod grep cat touch ls dirname basename sed awk head tr stat id; do
+  pfad=$(command -v "$w" 2>/dev/null)
+  [ -n "$pfad" ] && [ -x "$pfad" ] && ln -sf "$pfad" "$SYS_PATH/$w"
+done
 
 schreibe_fake() {
   mkdir -p "$1"
@@ -59,7 +66,8 @@ grep -qx "config configurations create privat --no-activate" "$h/aufrufe.log" 2>
 pruefe test_profile_angelegt "$r"
 
 # test_schluesselordner (gleicher Lauf)
-[ "$(stat -f %Lp "$h/.config/agententeam/google" 2>/dev/null)" = "700" ] && r=ok || r=nein
+modus=$(stat -c %a "$h/.config/claude-agenten/google" 2>/dev/null || stat -f %Lp "$h/.config/claude-agenten/google" 2>/dev/null)
+[ "$modus" = "700" ] && r=ok || r=nein
 pruefe test_schluesselordner "$r"
 
 # test_zweiter_lauf
